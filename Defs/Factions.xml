@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FactionDef ParentName="FactionBase">
+    <defName>LV_Law</defName>
+    <label>Guardia Agrícola</label>
+    <description>La autoridad que regula los cultivos peligrosos. Inspecciona colonias, confisca producto y encarcela a quienes se pasan del límite.</description>
+    <pawnSingular>agente</pawnSingular>
+    <pawnsPlural>agentes</pawnsPlural>
+    <listOrderPriority>26</listOrderPriority>
+    <settlementGenerationWeight>1</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxCountAtGameStart>1</maxCountAtGameStart>
+    <canMakeRandomly>false</canMakeRandomly>
+    <canSiege>true</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <humanlikeFaction>true</humanlikeFaction>
+    <techLevel>Industrial</techLevel>
+    <leaderTitle>comisario</leaderTitle>
+    <fixedLeaderKinds>
+      <li>Town_Guard</li>
+    </fixedLeaderKinds>
+    <factionNameMaker>NamerFactionOutlander</factionNameMaker>
+    <settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
+    <startingGoodwill><min>0</min><max>20</max></startingGoodwill>
+    <earliestRaidDays>40</earliestRaidDays>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <Town_Guard>10</Town_Guard>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+  <FactionDef ParentName="FactionBase">
+    <defName>LV_BlackMarket</defName>
+    <label>Mercado Negro</label>
+    <description>Contrabandistas que compran y venden lo que la ley prohíbe. Tratar con ellos es rentable, pero arriesgado.</description>
+    <pawnSingular>contrabandista</pawnSingular>
+    <pawnsPlural>contrabandistas</pawnsPlural>
+    <listOrderPriority>27</listOrderPriority>
+    <settlementGenerationWeight>1</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxCountAtGameStart>1</maxCountAtGameStart>
+    <canMakeRandomly>false</canMakeRandomly>
+    <humanlikeFaction>true</humanlikeFaction>
+    <techLevel>Industrial</techLevel>
+    <leaderTitle>capo</leaderTitle>
+    <fixedLeaderKinds>
+      <li>Town_Guard</li>
+    </fixedLeaderKinds>
+    <factionNameMaker>NamerFactionOutlander</factionNameMaker>
+    <settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
+    <startingGoodwill><min>0</min><max>20</max></startingGoodwill>
+    <caravanTraderKinds><li>LV_Smuggler</li></caravanTraderKinds>
+    <visitorTraderKinds><li>LV_Smuggler</li></visitorTraderKinds>
+    <baseTraderKinds><li>LV_Smuggler</li></baseTraderKinds>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Trader</kindDef>
+        <traders><Town_Trader>1</Town_Trader></traders>
+        <carriers>
+          <Muffalo>6</Muffalo>
+          <Dromedary>5</Dromedary>
+        </carriers>
+        <guards><Town_Guard>1</Town_Guard></guards>
+      </li>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options><Town_Guard>10</Town_Guard></options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+  <TraderKindDef>
+    <defName>LV_Smuggler</defName>
+    <label>contrabandista</label>
+    <commonality>1</commonality>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange><min>600</min><max>1800</max></countRange>
+      </li>
+      <li Class="StockGenerator_BuySingleDef"><thingDef>PsychoidLeaves</thingDef></li>
+      <li Class="StockGenerator_BuySingleDef"><thingDef>SmokeleafLeaves</thingDef></li>
+      <li Class="StockGenerator_BuySingleDef"><thingDef>SmokeleafJoint</thingDef></li>
+      <li Class="StockGenerator_BuySingleDef"><thingDef>Flake</thingDef></li>
+      <li Class="StockGenerator_BuySingleDef"><thingDef>Yayo</thingDef></li>
+      <li Class="StockGenerator_BuySingleDef"><thingDef>WakeUp</thingDef></li>
+    </stockGenerators>
+  </TraderKindDef>
+</Defs>

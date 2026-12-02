@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <LeyVerde.RegulationDef>
+    <defName>LV_Regulation</defName>
+    <label>cultivos regulados</label>
+    <plants>
+      <li>Plant_Psychoid</li>
+      <li>Plant_Smokeleaf</li>
+    </plants>
+    <items>
+      <li>PsychoidLeaves</li>
+      <li>SmokeleafLeaves</li>
+      <li>SmokeleafJoint</li>
+      <li>Flake</li>
+      <li>Yayo</li>
+      <li>WakeUp</li>
+    </items>
+  </LeyVerde.RegulationDef>
+
+  <ThoughtDef>
+    <defName>LV_Jailed</defName>
+    <durationDays>12</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pasé tiempo en la cárcel</label>
+        <description>Me arrestó la Guardia Agrícola. Fue humillante.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
