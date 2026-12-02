@@ -1,0 +1,28 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Compilar
+        run: dotnet build Source/LeyVerde.csproj -c Release
+
+      - name: Armar la carpeta del mod
+        run: |
+          mkdir -p out/LeyVerde
+          cp -r About Defs Assemblies out/LeyVerde/
+
+      - name: Subir el mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: LeyVerde
+          path: out
